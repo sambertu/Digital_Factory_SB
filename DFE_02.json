@@ -555,14 +555,15 @@
 									-120,
 									80,
 									-200
-								]
+								],
+								"delay": 1000
 							},
 							{
 								"type": "ActionMoveTo",
 								"target": "PP.FloatingY",
 								"position": [
 									-6,
-									-160,
+									-140,
 									-171
 								]
 							},
