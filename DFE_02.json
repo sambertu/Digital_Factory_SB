@@ -574,7 +574,7 @@
 									-170,
 									-171
 								],
-								"delay": 1000
+								"delay": 1500
 							},
 							{
 								"type": "ActionMoveTo",
@@ -584,7 +584,7 @@
 									-38,
 									38
 								],
-								"delay": 2000
+								"delay": 2500
 							},
 							{
 								"type": "ActionMoveTo",
@@ -594,7 +594,7 @@
 									-38,
 									-38
 								],
-								"delay": 2000
+								"delay": 2500
 							}
 						],
 						"after": {
