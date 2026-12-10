@@ -555,16 +555,6 @@
 									-120,
 									80,
 									-200
-								],
-								"delay": 1000
-							},
-							{
-								"type": "ActionMoveTo",
-								"target": "PP.FloatingY",
-								"position": [
-									-6,
-									-40,
-									-171
 								]
 							},
 							{
@@ -572,10 +562,9 @@
 								"target": "PP.FloatingY",
 								"position": [
 									-6,
-									-170,
+									-160,
 									-171
-								],
-								"delay": 2000
+								]
 							},
 							{
 								"type": "ActionMoveTo",
@@ -585,7 +574,7 @@
 									-38,
 									38
 								],
-								"delay": 3000
+								"delay": 1500
 							},
 							{
 								"type": "ActionMoveTo",
@@ -595,11 +584,11 @@
 									-38,
 									-38
 								],
-								"delay": 3000
+								"delay": 1500
 							}
 						],
 						"after": {
-							"6000": {
+							"5000": {
 								"target": "#rest"
 							}
 						},
