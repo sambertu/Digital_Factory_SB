@@ -568,13 +568,23 @@
 							},
 							{
 								"type": "ActionMoveTo",
+								"target": "PP.FloatingY",
+								"position": [
+									-6,
+									-170,
+									-171
+								],
+								"delay": 1000
+							},
+							{
+								"type": "ActionMoveTo",
 								"target": "PP.Finger1",
 								"position": [
 									0,
 									-38,
 									38
 								],
-								"delay": 1500
+								"delay": 2000
 							},
 							{
 								"type": "ActionMoveTo",
@@ -584,7 +594,7 @@
 									-38,
 									-38
 								],
-								"delay": 1500
+								"delay": 2000
 							}
 						],
 						"after": {
