@@ -1,0 +1,47 @@
+{
+  "orchestration_id": "pick_place_cell_v1",
+  "rules": [
+    {
+      "id": "green_button_start",
+      "description": "Pressione tasto verde -> avvia sensore 1 e nastri B2, B3",
+      "trigger": {
+        "topic": "factory/cell1/CommandBox.GreenButton/state",
+        "condition": "payload.state === 'CommandBox_GreenButton_pressed'"
+      },
+      "actions": [
+        { "target_topic": "factory/cell1/SensorBarrier_1/cmd", "payload": { "cmd": "start_all" } },
+        { "target_topic": "factory/cell1/B2/cmd", "payload": { "cmd": "B2startF_CB" } },
+        { "target_topic": "factory/cell1/B3/cmd", "payload": { "cmd": "B3startF_CB" } }
+      ]
+    },
+    {
+      "id": "sensor1_detect_part",
+      "description": "Sensore 1 rileva pezzo -> ferma B1 e avvia pick di PP se PP è a riposo",
+      "trigger": {
+        "topic": "factory/cell1/SensorBarrier_1/state",
+        "condition": "payload.state === 'Detecting'"
+      },
+      "guards": [
+        "state_cache['factory/cell1/PP']?.state === 'rest'"
+      ],
+      "actions": [
+        { "target_topic": "factory/cell1/B1/cmd", "payload": { "cmd": "B1stop" }, "delay": 1500 },
+        { "target_topic": "factory/cell1/PP/cmd", "payload": { "cmd": "goPick" }, "delay": 1500 }
+      ]
+    },
+    {
+      "id": "pp_back_to_rest",
+      "description": "Quando PP torna in rest -> riavvia B1",
+      "trigger": {
+        "topic": "factory/cell1/PP/state",
+        "condition": "payload.state === 'rest'"
+      },
+      "guards": [
+        "state_cache['factory/cell1/B1']?.state === 'wait_PP'"
+      ],
+      "actions": [
+        { "target_topic": "factory/cell1/B1/cmd", "payload": { "cmd": "PP_in_Idle" } }
+      ]
+    }
+  ]
+}
